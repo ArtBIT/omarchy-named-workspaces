@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "artbit.named-workspaces",
+  "name": "Named Workspaces",
+  "version": "1.0.0",
+  "author": "ArtBIT",
+  "description": "Omarchy's workspace indicators with names: right-click a workspace or press a key to name it, and names come back after logout",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "NamedWorkspaces.qml"
+  },
+  "barWidget": {
+    "displayName": "Named Workspaces",
+    "description": "Workspace indicators with names you set and keep",
+    "category": "Compositor",
+    "defaultSection": "left",
+    "allowMultiple": false
+  }
+}
