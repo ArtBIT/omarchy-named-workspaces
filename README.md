@@ -82,6 +82,8 @@ Hyprland gets the bare name (for example `Browsing`), and the bar adds the numbe
 
 With several monitors, the bar on the first monitor saves and restores names. The others only display them.
 
+Renames made while the shell isn't running, for example during `omarchy restart shell` or while the bar reloads after a `shell.json` change, are saved when the widget starts: it checks Hyprland's current names once on load. A workspace that only has its number at that point is treated as forgotten and gets its saved name back. To remove a name, use the empty-name rename while the bar is running.
+
 ## Translations
 
 The prompt text lives in `i18n/<language>.json`, and the shell picks up language changes without a restart. English and Serbian are included. To add a language, copy `i18n/en.json` to the language's Omarchy code (for example `de.json`) and translate it.

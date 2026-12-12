@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "artbit.named-workspaces",
   "name": "Named Workspaces",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ArtBIT",
   "description": "Omarchy's workspace indicators with names: right-click a workspace or press a key to name it, and names come back after logout",
   "kinds": [

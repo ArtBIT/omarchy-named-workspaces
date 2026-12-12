@@ -47,9 +47,50 @@ BarWidget {
   property bool namesLoaded: false
 
   // One bar per monitor runs this widget; only the first saves and restores.
+  // Until Quickshell knows the monitors, none does: the catch-up below covers
+  // anything renamed in the meantime.
   readonly property bool keeper: {
     var monitors = Hyprland.monitors.values
-    return monitors.length === 0 || monitors[0].name === root.monitorName
+    return monitors.length > 0 && monitors[0].name === root.monitorName
+  }
+  onKeeperChanged: root.catchUp()
+
+  // Renames made while this widget wasn't loaded (a shell restart, or the bar
+  // reloading it after a shell.json change) were never reported to it. So once,
+  // when it starts, it asks Hyprland for every name: a real name that differs
+  // from the saved one is newer and is saved; a workspace back to its number
+  // was forgotten by Hyprland and gets its saved name back.
+  property bool caughtUp: false
+
+  function catchUp() {
+    if (root.caughtUp || !root.namesLoaded || !root.keeper || catchUpProc.running) return
+    catchUpProc.running = true
+  }
+
+  function reconcile(text) {
+    var workspaces
+    try {
+      workspaces = JSON.parse(text)
+    } catch (e) {
+      return
+    }
+    if (!Array.isArray(workspaces)) return
+    root.caughtUp = true
+    for (var i = 0; i < workspaces.length; i++) {
+      var id = Number(workspaces[i].id)
+      var name = String(workspaces[i].name)
+      if (!(id > 0)) continue
+      if (name !== String(id)) root.saveName(id, name)
+      else root.restoreName(id, name)
+    }
+  }
+
+  Process {
+    id: catchUpProc
+    command: ["hyprctl", "workspaces", "-j"]
+    stdout: StdioCollector {
+      onStreamFinished: root.reconcile(text)
+    }
   }
 
   FileView {
@@ -61,11 +102,15 @@ BarWidget {
     onLoaded: {
       root.savedNames = root.parseNames(text())
       root.namesLoaded = true
-      root.restoreNames()
+      // The first read catches up with Hyprland; later ones are edits to the
+      // file, which win.
+      if (root.caughtUp) root.restoreNames()
+      else root.catchUp()
     }
     onLoadFailed: {
       root.savedNames = ({})
       root.namesLoaded = true
+      root.catchUp()
     }
   }
 
