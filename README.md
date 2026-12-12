@@ -2,7 +2,7 @@
 
 Name your Hyprland workspaces from the Omarchy bar, and have the names come back after you log out.
 
-![The Omarchy bar showing named workspaces: Browsing, Coding, Blender 3D, Music and Chat, with unnamed workspaces shown by number](assets/screenshot.png)
+<img src="assets/screenshot.png" width="470" alt="The Omarchy bar showing named workspaces: Browsing, Coding, Blender 3D, Music and Chat, with unnamed workspaces shown by number">
 
 This plugin replaces Omarchy's stock **Workspaces** bar widget. It looks and works the same: click to focus, click the current workspace to change its layout, and scroll to move between workspaces. It adds:
 
