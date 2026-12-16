@@ -1,3 +1,19 @@
 {
-  "rename.prompt": "Name workspace %1"
+  "rename.prompt": "Name workspace %1",
+  "projects.title": "Workspace projects",
+  "projects.saveNew": "Save current names as a project…",
+  "projects.update": "Update “%1” with the current names",
+  "projects.deleteOne": "Delete a project…",
+  "projects.deleteWhich": "Delete which project?",
+  "projects.deleteConfirm": "Delete project “%1”?",
+  "projects.namePrompt": "Project name",
+  "projects.replace": "Replace project “%1”?",
+  "projects.yes": "Yes",
+  "projects.no": "No",
+  "projects.saved": "Saved project “%1”",
+  "projects.loaded": "Loaded project “%1”",
+  "projects.deleted": "Deleted project “%1”",
+  "projects.missing": "No project named “%1”",
+  "projects.needName": "A project needs a name",
+  "projects.unreadable": "%1 isn't a JSON object; fix or move it first"
 }

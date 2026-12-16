@@ -1,3 +1,19 @@
 {
-  "rename.prompt": "Imenuj radni prostor %1"
+  "rename.prompt": "Imenuj radni prostor %1",
+  "projects.title": "Projekti radnih prostora",
+  "projects.saveNew": "Sačuvaj trenutna imena kao projekat…",
+  "projects.update": "Ažuriraj „%1” trenutnim imenima",
+  "projects.deleteOne": "Obriši projekat…",
+  "projects.deleteWhich": "Koji projekat da obrišem?",
+  "projects.deleteConfirm": "Obrisati projekat „%1”?",
+  "projects.namePrompt": "Ime projekta",
+  "projects.replace": "Zameniti projekat „%1”?",
+  "projects.yes": "Da",
+  "projects.no": "Ne",
+  "projects.saved": "Sačuvan projekat „%1”",
+  "projects.loaded": "Učitan projekat „%1”",
+  "projects.deleted": "Obrisan projekat „%1”",
+  "projects.missing": "Nema projekta „%1”",
+  "projects.needName": "Projekat mora imati ime",
+  "projects.unreadable": "%1 nije JSON objekat; prvo ga popravi ili skloni"
 }

@@ -38,6 +38,7 @@ BarWidget {
   readonly property bool showNumber: root.setting("showNumber", true) !== false
   readonly property int maxLabelLength: Math.max(4, Number(root.setting("maxLabelLength", 24)) || 24)
   readonly property string renameScript: decodeURIComponent(Qt.resolvedUrl("rename.sh").toString().replace(/^file:\/\//, ""))
+  readonly property string projectsScript: decodeURIComponent(Qt.resolvedUrl("projects.sh").toString().replace(/^file:\/\//, ""))
 
   Translations { id: strings; directory: Qt.resolvedUrl("i18n") }
 
@@ -202,10 +203,16 @@ BarWidget {
     function rename(): void { root.renameWorkspace(root.focusedWorkspaceId()) }
     // Put every saved name back.
     function restore(): void { root.restoreNames() }
+    // Open the projects picker: load, save, update or delete a set of names.
+    function projects(): void { root.openProjects() }
     // Save a name for a workspace Hyprland hasn't created yet; it gets the
     // name when it is. rename.sh calls this, since renaming one that doesn't
     // exist is refused and so never reported.
     function remember(id: int, name: string): void { root.rememberName(id, name) }
+  }
+
+  function openProjects() {
+    if (root.bar) root.bar.run(Util.shellQuote(root.projectsScript))
   }
 
   // Whichever bar answers IPC passes the name to the one that keeps them.
@@ -492,6 +499,7 @@ BarWidget {
         fixedHeight: root.barSize
         onPressed: function(button) {
           if (button === Qt.RightButton) root.renameWorkspace(modelData)
+          else if (button === Qt.MiddleButton) root.openProjects()
           else if (shown) root.cycleLayout()
           else root.focusWorkspace(modelData)
         }
